@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "org.example.grpc";
+option java_outer_classname = "PermissionProto";
+
+package permission;
+
+service PermissionService {
+  rpc Check (PermissionRequest) returns (PermissionResponse);
+}
+
+message PermissionRequest {
+  string userId = 1;
+  string resource = 2;
+  int32 level = 3;
+}
+
+message PermissionResponse {
+  bool allowed = 1;
+}
